@@ -51,3 +51,5 @@ python build.py --blender "C:\Blender\blender.exe" --tacz "D:\Packs\tacz.jar" --
 - [bake.py](bake.py) 生成资产库，[pack.py](pack.py) 打包，[test.py](test.py) 执行 Blender 集成测试。请通过根目录的 build.py 调用这些脚本。
 
 本项目为非官方社区工具。仓库源码采用 [GPL-3.0](LICENSE)。TaCZ、MCS2 等第三方资源由各自作者提供，本项目不授予其再分发权。请勿直接提交原始资源包或本地生成的含资源安装包。
+
+由GPT-6.3Astra协作完成
