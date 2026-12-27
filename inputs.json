@@ -1,0 +1,490 @@
+{
+  "AWM/source/ai_awp.animation.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/animations/ai_awp.animation.json"
+  ],
+  "AWM/source/ai_awp.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/ai_awp.png"
+  ],
+  "AWM/source/ai_awp_display.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/display/guns/ai_awp_display.json"
+  ],
+  "AWM/source/ai_awp_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/gun/ai_awp_geo.json"
+  ],
+  "AWM/source/ai_awp_n.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/ai_awp_n.png"
+  ],
+  "AWM/source/ai_awp_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/ai_awp_s.png"
+  ],
+  "AWM/source/scope_scout.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/scope_scout.png"
+  ],
+  "AWM/source/scope_scout_display.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/display/attachments/scope_scout_display.json"
+  ],
+  "AWM/source/scope_scout_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/attachment/scope_scout_geo.json"
+  ],
+  "AWM/source/scope_scout_n.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/scope_scout_n.png"
+  ],
+  "AWM/source/scope_scout_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/scope_scout_s.png"
+  ],
+  "Glock17/source/glock_17.animation.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/animations/glock_17.animation.json"
+  ],
+  "Glock17/source/glock_17.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/glock_17.png"
+  ],
+  "Glock17/source/glock_17_display.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/display/guns/glock_17_display.json"
+  ],
+  "Glock17/source/glock_17_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/gun/glock_17_geo.json"
+  ],
+  "Glock17/source/glock_17_n.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/glock_17_n.png"
+  ],
+  "Glock17/source/glock_17_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/glock_17_s.png"
+  ],
+  "HK416A5/source/hk416a5.animation.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/animations/hk416a5.animation.json"
+  ],
+  "HK416A5/source/hk416a5.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/hk416a5.png"
+  ],
+  "HK416A5/source/hk416a5_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/gun/hk416a5_geo.json"
+  ],
+  "HK416A5/source/hk416a5_n.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/hk416a5_n.png"
+  ],
+  "HK416A5/source/hk416a5_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/hk416a5_s.png"
+  ],
+  "HK416A5/source/sight_coyote.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/data/tacz/index/attachments/sight_coyote.json"
+  ],
+  "HK416A5/source/sight_coyote.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/sight_coyote.png"
+  ],
+  "HK416A5/source/sight_coyote_display.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/display/attachments/sight_coyote_display.json"
+  ],
+  "HK416A5/source/sight_coyote_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/attachment/sight_coyote_geo.json"
+  ],
+  "HK416A5/source/sight_coyote_n.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/sight_coyote_n.png"
+  ],
+  "HK416A5/source/sight_coyote_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/sight_coyote_s.png"
+  ],
+  "HK416A5/source/stock_hk_slim_line.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/data/tacz/index/attachments/stock_hk_slim_line.json"
+  ],
+  "HK416A5/source/stock_hk_slim_line.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/stock_hk_slim_line.png"
+  ],
+  "HK416A5/source/stock_hk_slim_line_display.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/display/attachments/stock_hk_slim_line_display.json"
+  ],
+  "HK416A5/source/stock_hk_slim_line_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/attachment/stock_hk_slim_line_geo.json"
+  ],
+  "HK416A5/source/stock_hk_slim_line_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/attachment/uv/stock_hk_slim_line_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak.animation.json": [
+    1,
+    "assets/mcs2/animations/cs_ak.animation.json"
+  ],
+  "MCS2_AK47/source/cs_ak.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak.png"
+  ],
+  "MCS2_AK47/source/cs_ak_abyssal_apparition.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_abyssal_apparition.png"
+  ],
+  "MCS2_AK47/source/cs_ak_abyssal_apparition_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_abyssal_apparition_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_abyssal_apparition_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_abyssal_apparition_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_abyssal_apparition_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_abyssal_apparition_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_abyssal_apparition_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_abyssal_apparition_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak_asiimov.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_asiimov.png"
+  ],
+  "MCS2_AK47/source/cs_ak_asiimov_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_asiimov_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_asiimov_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_asiimov_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_asiimov_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_asiimov_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_asiimov_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_asiimov_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_elite_build.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_elite_build.png"
+  ],
+  "MCS2_AK47/source/cs_ak_elite_build_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_elite_build_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_elite_build_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_elite_build_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_elite_build_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_elite_build_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_elite_build_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_elite_build_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak_fire_serpent.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_fire_serpent.png"
+  ],
+  "MCS2_AK47/source/cs_ak_fire_serpent_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_fire_serpent_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_fire_serpent_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_fire_serpent_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_fire_serpent_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_fire_serpent_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_fire_serpent_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_fire_serpent_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak_fuel_injector.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_fuel_injector.png"
+  ],
+  "MCS2_AK47/source/cs_ak_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_green_laminate.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_green_laminate.png"
+  ],
+  "MCS2_AK47/source/cs_ak_green_laminate_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_green_laminate_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_green_laminate_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_green_laminate_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_green_laminate_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_green_laminate_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_green_laminate_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_green_laminate_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_new.animation.json": [
+    1,
+    "assets/mcs2/animations/cs_ak_new.animation.json"
+  ],
+  "MCS2_AK47/source/cs_ak_old_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_old_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_s.png"
+  ],
+  "MCS2_AK47/source/cs_ak_vulcan.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_vulcan.png"
+  ],
+  "MCS2_AK47/source/cs_ak_vulcan_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_ak_vulcan_display.json"
+  ],
+  "MCS2_AK47/source/cs_ak_vulcan_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_ak_vulcan_geo.json"
+  ],
+  "MCS2_AK47/source/cs_ak_vulcan_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_vulcan_n.png"
+  ],
+  "MCS2_AK47/source/cs_ak_vulcan_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_ak_vulcan_s.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s.animation.json": [
+    1,
+    "assets/mcs2/animations/cs_m4a1s.animation.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_atomic_alloy.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_atomic_alloy.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_atomic_alloy_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_atomic_alloy_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_blue_phosphor.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_blue_phosphor.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_blue_phosphor_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_blue_phosphor_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_blue_phosphor_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_hot_rod_n.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_blue_phosphor_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_hot_rod_s.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_chantico_fire.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_chantico_fire.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_chantico_fire_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_chantico_fire_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_chantico_fire_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_m4a1s_chantico_fire_geo.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_emphorosaur_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_emphorosaur_s.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_emphorosaur_s_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_emphorosaur_s_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_emphorosaur_s_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_m4a1s_emphorosaur_s_geo.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_m4a1s_geo.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_hot_rod.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_hot_rod.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_hot_rod_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_hot_rod_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_hot_rod_n.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_hot_rod_n.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_hot_rod_s.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_hot_rod_s.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_knight.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_knight.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_knight_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_knight_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_knight_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_m4a1s_knight_geo.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_new.animation.json": [
+    1,
+    "assets/mcs2/animations/cs_m4a1s_new.animation.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_nitro.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_nitro.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_nitro_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_nitro_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_printstream.png": [
+    1,
+    "assets/mcs2/textures/gun/uv/cs_m4a1s_printstream.png"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_printstream_display.json": [
+    1,
+    "assets/mcs2/display/guns/cs_m4a1s_printstream_display.json"
+  ],
+  "MCS2_M4A1S/source/cs_m4a1s_printstream_geo.json": [
+    1,
+    "assets/mcs2/geo_models/gun/cs_m4a1s_printstream_geo.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_atomic_alloy.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer_atomic_alloy.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_atomic_alloy_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_atomic_alloy_display.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_blue_phosphor.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer_blue_phosphor.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_blue_phosphor_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_blue_phosphor_display.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_chantico_fire.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer_chantico_fire.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_chantico_fire_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_chantico_fire_display.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_display.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_emphorosaur_s.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer_emphorosaur_s.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_emphorosaur_s_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_emphorosaur_s_display.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_geo.json": [
+    1,
+    "assets/mcs2/geo_models/attachments/m4a1s_silencer_geo.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_hot_rod.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer_hot_rod.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_hot_rod_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_hot_rod_display.json"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_printstream.png": [
+    1,
+    "assets/mcs2/textures/attachments/uv/m4a1s_silencer_printstream.png"
+  ],
+  "MCS2_M4A1S/source/m4a1s_silencer_printstream_display.json": [
+    1,
+    "assets/mcs2/display/attachments/m4a1s_silencer_printstream_display.json"
+  ],
+  "Timeless50/source/timeless50.animation.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/animations/timeless50.animation.json"
+  ],
+  "Timeless50/source/timeless50.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/timeless50.png"
+  ],
+  "Timeless50/source/timeless50_display.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/display/guns/timeless50_display.json"
+  ],
+  "Timeless50/source/timeless50_geo.json": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/geo_models/gun/timeless50_geo.json"
+  ],
+  "Timeless50/source/timeless50_n.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/timeless50_n.png"
+  ],
+  "Timeless50/source/timeless50_s.png": [
+    0,
+    "assets/tacz/custom/tacz_default_gun/assets/tacz/textures/gun/uv/timeless50_s.png"
+  ]
+}

@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local inputs, generated Blender assets and packages
+/dist/
+/tacz_workshop/assets/
+*.blend*
+*.jar
+*.zip
+*.mp4
+*.ogg
+*.wav
+*.png
+*.dat
