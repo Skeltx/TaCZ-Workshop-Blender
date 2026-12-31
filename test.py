@@ -3,6 +3,10 @@ from pathlib import Path
 here=Path(__file__).resolve().parent
 sys.path.insert(0,str(here))
 import tacz_workshop as tw
+from tacz_workshop import i18n
+missing=[s for v in tw.CAT.values() for s in [v[1],*v[3]] if s not in i18n.EN or s not in i18n.RU]
+assert not missing,missing
+assert i18n.tr('添加到 3D 游标') in (i18n.EN['添加到 3D 游标'],i18n.RU['添加到 3D 游标'],'添加到 3D 游标')
 tw.register()
 C=B.context;D=B.data;op=B.ops.tacz_workshop
 

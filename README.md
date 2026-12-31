@@ -44,6 +44,10 @@ python build.py --blender "C:\Blender\blender.exe" --tacz "D:\Packs\tacz.jar" --
 4. 选中枪身或骨架，在「贴图/模型控制」切换贴图和弹匣款式。备用弹匣默认隐藏，可单独控制插拔和位置。
 5. 在「独立配件」或「弹匣与弹药」中添加独立对象。使用「选中总控」移动整个配件。
 
+## 界面语言
+
+插件界面跟随 Blender 的界面语言：简体中文显示原文，Русский 显示俄语，其余语言（包括 English）显示英语。翻译表位于 [tacz_workshop/i18n.py](tacz_workshop/i18n.py)，以原始中文作为消息 ID。资产内部的骨骼名、集合名和模型内说明文本保持中文，以免破坏绑定数据。
+
 ## 源码与资源
 
 - [tacz_workshop](tacz_workshop) 包含 Blender 侧栏、操作符和资产目录。
