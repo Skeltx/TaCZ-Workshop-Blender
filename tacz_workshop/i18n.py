@@ -155,13 +155,199 @@ EN = {key: value[0] for key, value in _STRINGS.items()}
 RU = {key: value[1] for key, value in _STRINGS.items()}
 
 
+def _locale():
+    try:
+        return (bpy.app.translations.locale or "").lower()
+    except Exception:
+        return "en_us"
+
+
 def tr(text):
     """Return the UI text for the current Blender interface locale."""
-    try:
-        locale = (bpy.app.translations.locale or "").lower()
-    except Exception:
-        locale = "en_us"
+    locale = _locale()
     if locale.startswith("zh"):
         return text
     table = RU if locale.startswith("ru") else EN
     return table.get(text) or EN.get(text) or text
+
+
+def asset_lang():
+    """Asset set matching the current interface language (zh, ru or en)."""
+    locale = _locale()
+    if locale.startswith("zh"):
+        return "zh"
+    if locale.startswith("ru"):
+        return "ru"
+    return "en"
+
+
+# Chinese -> (English, Russian) terms stored inside the .blend assets
+# (object/bone/collection/material names, node labels, custom properties,
+# constraints and widget names). Longest phrase wins, so compound names and
+# prefixes such as "WGT_AWM_总控" are translated consistently in both places:
+# at build time (localize.py) and at run time (addon identifier lookups).
+MODEL_TERMS = {
+    # --- rig controls / bones -------------------------------------------
+    "总控": ("Master", "Мастер"),
+    "面板": ("Panel", "Панель"),
+    "抬栓": ("Lift Bolt", "Поднять затвор"),
+    "后拉": ("Pull Back", "Оттянуть назад"),
+    "完整拉栓": ("Full Bolt Cycle", "Полный цикл затвора"),
+    "整套往返": ("Full Cycle", "Полный цикл"),
+    "扳机": ("Trigger", "Спусковой крючок"),
+    "弹匣扣": ("Mag Release", "Кнопка магазина"),
+    "弹匣卡笋": ("Mag Catch", "Защёлка магазина"),
+    "弹匣": ("Magazine", "Магазин"),
+    "弹匣款式": ("Magazine Style", "Тип магазина"),
+    "瞄准镜": ("Scope", "Прицел"),
+    "前镜盖": ("Front Cap", "Передняя крышка"),
+    "后镜盖": ("Rear Cap", "Задняя крышка"),
+    "两脚架": ("Bipod", "Сошки"),
+    "膛内弹壳": ("Chambered Case", "Гильза в патроннике"),
+    "膛内弹": ("Chambered Round", "Патрон в патроннике"),
+    "匣内弹壳": ("Case in Mag", "Гильза в магазине"),
+    "匣内弹": ("Round in Mag", "Патрон в магазине"),
+    "独立弹头": ("Projectile", "Пуля"),
+    "备用匣内弹": ("Spare Round in Mag", "Патрон в запасном магазине"),
+    "备用弹匣": ("Spare Mag", "Запасной магазин"),
+    "主弹匣": ("Main Mag", "Основной магазин"),
+    "显示": ("Show", "Показать"),
+    "形态": ("Shape", "Форма"),
+    "自由": ("Free", "Свободно"),
+    "枪身": ("Receiver", "Корпус"),
+    "枪机": ("Bolt Carrier", "Затворная рама"),
+    "枪管": ("Barrel", "Ствол"),
+    "枪栓": ("Bolt", "Затвор"),
+    "栓柄": ("Bolt Handle", "Рукоятка затвора"),
+    "平移": ("Translate", "Сдвиг"),
+    "旋转": ("Rotate", "Вращение"),
+    "保险": ("Safety", "Предохранитель"),
+    "击锤": ("Hammer", "Курок"),
+    "滑套": ("Slide", "Кожух затвора"),
+    "快慢机": ("Fire Selector", "Переключатель огня"),
+    "拉机柄": ("Charging Handle", "Рукоятка заряжания"),
+    "空挂杆": ("Bolt Catch", "Рычаг затворной задержки"),
+    "空挂联动": ("Catch Linkage", "Тяга затворной задержки"),
+    "防尘盖": ("Dust Cover", "Пылезащитная крышка"),
+    "消音器": ("Suppressor", "Глушитель"),
+    "两脚架连接座": ("Bipod Mount", "Крепление для сошек"),
+    "连接座": ("Mount", "Крепление"),
+    "刚性绑定": ("Rigid Bind", "Жёсткая привязка"),
+    # --- custom properties / descriptions stored in models ----------------
+    "匣内有弹": ("Has Round", "Есть патрон"),
+    "切换为弹壳": ("Switch to Case", "Переключить на гильзу"),
+    "工坊贴图编号，从 0 开始": ("Workshop skin index, starting at 0", "Номер текстуры мастерской, начиная с 0"),
+    # --- controller collections / constraints / widgets --------------------
+    "控制骨架": ("Control Rig", "Управляющий риг"),
+    "控制板": ("Control Panel", "Панель управления"),
+    "仅视图": ("Viewport Only", "Только вид"),
+    "控件形状": ("Widget Shapes", "Формы контроллеров"),
+    "保持隐藏": ("Keep Hidden", "Оставить скрытым"),
+    "模型": ("Model", "Модель"),
+    "滑轨": ("Slider", "Ползунок"),
+    "左端复位": ("Left End Reset", "Сброс влево"),
+    "左端打开": ("Left End Open", "Слева открыто"),
+    "右端合上": ("Right End Closed", "Справа закрыто"),
+    "四档": ("4 Positions", "4 позиции"),
+    "隐藏": ("Hide", "Скрыть"),
+    "左": ("Left", "Слева"),
+    "右": ("Right", "Справа"),
+    "有": ("Yes", "Есть"),
+    "无": ("No", "Нет"),
+    # --- magazines / ammo --------------------------------------------------
+    "扩容 I 弹匣": ("Extended I Magazine", "Расширенный магазин I"),
+    "扩容 II 弹匣": ("Extended II Magazine", "Расширенный магазин II"),
+    "扩容 III 弹匣": ("Extended III Magazine", "Расширенный магазин III"),
+    "标准弹匣": ("Standard Magazine", "Стандартный магазин"),
+    "扩容 I": ("Extended I", "Расширенный I"),
+    "扩容 II": ("Extended II", "Расширенный II"),
+    "扩容 III": ("Extended III", "Расширенный III"),
+    "标准": ("Standard", "Стандарт"),
+    "加长": ("Extended", "Удлинённый"),
+    "备用": ("Spare", "Запасной"),
+    "整弹": ("Full Round", "Патрон в сборе"),
+    "弹壳": ("Case", "Гильза"),
+    "弹头": ("Bullet", "Пуля"),
+    "弹药": ("Ammo", "Боеприпасы"),
+    "铜色": ("Copper", "Медь"),
+    "镀膜": ("Coating", "Покрытие"),
+    "镜片": ("Lens", "Линза"),
+    "红点": ("Red Dot", "Красная точка"),
+    "机瞄": ("Iron Sights", "Механический прицел"),
+    "机械瞄具": ("Iron Sights", "Механический прицел"),
+    "标尺": ("Sight Scale", "Прицельная планка"),
+    "斥候": ("Scout", "Scout"),
+    # --- material / texture node terms -------------------------------------
+    "皮肤": ("Skin", "Скин"),
+    "原色": ("Base Color", "Базовый цвет"),
+    "原图": ("Original", "Оригинал"),
+    "原版": ("Stock", "Стандарт"),
+    "法线原图  ·  平面": ("Normal Map  ·  Flat", "Карта нормалей  ·  Плоская"),
+    "法线": ("Normal", "Нормаль"),
+    "平面": ("Flat", "Плоская"),
+    "高光原图  ·  LabPBR": ("Specular Map  ·  LabPBR", "Карта бликов  ·  LabPBR"),
+    "高光 · 原图": ("Specular · Original", "Блики · Оригинал"),
+    "高光": ("Highlight", "Блик"),
+    "内壁": ("Inner Wall", "Внутренняя стенка"),
+    "内侧": ("Interior", "Внутренняя часть"),
+    "折边": ("Rim", "Кромка"),
+    "暗面": ("Dark Side", "Тёмная грань"),
+    "枪托内缘": ("Stock Inner Edge", "Внутренний край приклада"),
+    "枪托": ("Stock", "Приклад"),
+    # --- paint skins --------------------------------------------------------
+    "二西莫夫": ("Asiimov", "Asiimov"),
+    "印花集": ("Printstream", "Printstream"),
+    "原子合金": ("Atomic Alloy", "Atomic Alloy"),
+    "火神": ("Vulcan", "Vulcan"),
+    "澜磷": ("Blue Phosphor", "Blue Phosphor"),
+    "火蛇": ("Fire Serpent", "Fire Serpent"),
+    "女火神之炽焰": ("Chantico's Fire", "Chantico's Fire"),
+    "精英之作": ("Elite Build", "Elite Build"),
+    "绿色层压板": ("Green Laminate", "Green Laminate"),
+    "隐伏帝王龙": ("Emphorosaur-S", "Emphorosaur-S"),
+    "幽幻深渊": ("Abyssal Apparition", "Abyssal Apparition"),
+    "赤红新星": ("Hot Rod", "Hot Rod"),
+    "燃料喷射器": ("Fuel Injector", "Fuel Injector"),
+    "骑士": ("Knight", "Knight"),
+    "氮化处理": ("Nitro", "Nitro"),
+    # --- compound names (kept consistent with UI labels) --------------------
+    "精密国际 AWM": ("Accuracy International AWM", "Снайперская винтовка AWM"),
+    "格洛克 17": ("Glock 17", "Пистолет Glock 17"),
+    "永恒 .50 Z": ("Timeless .50 Z", "Timeless .50 Z"),
+    "斥候 4–10× 光学瞄具": ("Scout 4–10× Scope", "Оптический прицел Scout 4–10×"),
+    "光学瞄具": ("Scope", "Оптический прицел"),
+    "Coyote 红点瞄具": ("Coyote Red Dot Sight", "Коллиматор Coyote"),
+    "Coyote 镜片": ("Coyote Lens", "Линза Coyote"),
+    "KS 战术枪托": ("KS Tactical Stock", "Тактический приклад KS"),
+    "KS 枪托": ("KS Stock", "Приклад KS"),
+    "战术枪托": ("Tactical Stock", "Тактический приклад"),
+    "AWM 两脚架": ("AWM Bipod", "Сошки для AWM"),
+    "M4A1-S 消音器": ("M4A1-S Suppressor", "Глушитель M4A1-S"),
+    "AK-47 弹匣": ("AK-47 Magazine", "Магазин AK-47"),
+    "M4A1-S 弹匣": ("M4A1-S Magazine", "Магазин M4A1-S"),
+    "AK 内侧": ("AK Interior", "Внутренняя часть AK"),
+    "AWM 内侧": ("AWM Interior", "Внутренняя часть AWM"),
+    "G17 内侧": ("G17 Interior", "Внутренняя часть G17"),
+    "HK416 内侧": ("HK-416A5 Interior", "Внутренняя часть HK-416A5"),
+    "M4A1-S 内侧": ("M4A1-S Interior", "Внутренняя часть M4A1-S"),
+    "AK 弹药": ("AK Ammo", "Патроны AK"),
+    "HK 弹药": ("HK Ammo", "Патроны HK"),
+    "M4 弹药": ("M4 Ammo", "Патроны M4"),
+}
+_MODEL_KEYS = sorted(MODEL_TERMS, key=len, reverse=True)
+
+
+def translate_asset(text, lang):
+    """Translate a Chinese model string into the given asset language."""
+    if not text or lang not in ("en", "ru"):
+        return text
+    table = 0 if lang == "en" else 1
+    for key in _MODEL_KEYS:
+        if key in text:
+            text = text.replace(key, MODEL_TERMS[key][table])
+    return text
+
+
+def asset_tr(text):
+    """Translate an internal Chinese asset name for the current locale."""
+    return translate_asset(text, asset_lang())

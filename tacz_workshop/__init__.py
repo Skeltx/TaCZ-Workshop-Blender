@@ -4,15 +4,15 @@ from pathlib import Path
 import bpy
 from bpy.props import EnumProperty, StringProperty, IntProperty
 
-from .i18n import tr
+from .i18n import tr, asset_tr, asset_lang
 
 bl_info = {
-    "name": "TaCZ 工坊 | TaCZ Workshop",
+    "name": "TaCZ Workshop",
     "author": "Codex",
     "version": (1, 2, 0),
     "blender": (5, 3, 0),
-    "location": tr("3D 视图 > 侧栏 > TaCZ"),
-    "description": tr("追加绑定枪械、独立配件与弹匣，切换当前模型的贴图"),
+    "location": "3D View > Sidebar > TaCZ",
+    "description": "Add rigged guns, separate parts and magazines; switch the current model's skins",
     "category": "3D View",
 }
 
@@ -62,8 +62,9 @@ class TW_OT_load(bpy.types.Operator):
         key = self.asset
         if key not in CAT:
             return {'CANCELLED'}
-        name, title, kind, skins = CAT[key]
-        path = HERE / 'assets' / (key + '.blend')
+        raw_name, title, kind, skins = CAT[key]
+        name = asset_tr(raw_name)
+        path = HERE / 'assets' / asset_lang() / (key + '.blend')
         try:
             with bpy.data.libraries.load(str(path), link=False) as (src, dst):
                 if name not in src.collections:
@@ -108,11 +109,12 @@ class TW_OT_skin(bpy.types.Operator):
 
 
 def mag_index(r):
+    master, style = asset_tr('总控'), asset_tr('弹匣款式')
     if r['tw_id']=='Timeless_50Z':
-        return r.pose.bones['总控']['弹匣款式']
+        return r.pose.bones[master][style]
     if r["tw_id"] in ("AWM","Glock17"):
-        return int(r.pose.bones["弹匣款式"].location.x>.092001)
-    return max(0,min(3,round(r.pose.bones['弹匣款式'].location.x/.28)))
+        return int(r.pose.bones[style].location.x>.092001)
+    return max(0,min(3,round(r.pose.bones[style].location.x/.28)))
 
 
 class TW_OT_mag(bpy.types.Operator):
@@ -125,13 +127,14 @@ class TW_OT_mag(bpy.types.Operator):
         r=active(ctx)
         if not r or r['tw_id'] not in {'HK416A5','Timeless_50Z','Glock17','AWM'}:
             return {'CANCELLED'}
+        style = asset_tr('弹匣款式')
         if r['tw_id']=='Timeless_50Z':
-            b=r.pose.bones['总控']
-            b['弹匣款式']=self.index
+            b=r.pose.bones[asset_tr('总控')]
+            b[style]=self.index
             if ctx.scene.tool_settings.use_keyframe_insert_auto:
-                b.keyframe_insert('["弹匣款式"]')
+                b.keyframe_insert('["%s"]' % style)
         else:
-            b=r.pose.bones['弹匣款式']
+            b=r.pose.bones[style]
             b.location.x=.28*self.index if r['tw_id']=='HK416A5' else .184*min(self.index,1)
             if ctx.scene.tool_settings.use_keyframe_insert_auto:
                 b.keyframe_insert('location', index=0)
@@ -142,17 +145,19 @@ class TW_OT_mag(bpy.types.Operator):
 
 def legacy(r):
     if r['tw_id']=='bipod':
-        return not any(o.get('tw_base') or o.name.startswith('两脚架 · 连接座') for o in r.children)
+        return not any(o.get('tw_base') or o.name.startswith(asset_tr('两脚架 · 连接座')) for o in r.children)
     return r['tw_id'] in ('HK416A5','AWM','Glock17') and not r.get('tw_mag_ui')
 
 
-def compact_mag(r):
+def compact_mag(r, panel=None, style=None):
     import bmesh
-    plate=next(o for o in r.children if o.parent_type=='BONE' and o.parent_bone=='面板')
+    panel = panel or asset_tr('面板')
+    style = style or asset_tr('弹匣款式')
+    plate=next(o for o in r.children if o.parent_type=='BONE' and o.parent_bone==panel)
     mesh=plate.data.copy()
     bm=bmesh.new()
     bm.from_mesh(mesh)
-    z=r.data.bones['弹匣款式'].head_local.z
+    z=r.data.bones[style].head_local.z
     bmesh.ops.delete(bm,geom=[v for v in bm.verts if abs(v.co.z-z)<.031],context='VERTS')
     for v in bm.verts:
         if v.co.z<z:
@@ -161,10 +166,10 @@ def compact_mag(r):
     bm.free()
     plate.data=mesh
     for p in r.pose.bones:
-        if p.parent and p.parent.name=='面板' and p.bone.head_local.z<z-.031:
+        if p.parent and p.parent.name==panel and p.bone.head_local.z<z-.031:
             p.custom_shape_translation.z+=.064
-    r.data.bones['弹匣款式'].hide=True
-    r.pose.bones['弹匣款式'].custom_shape_scale_xyz=(0,0,0)
+    r.data.bones[style].hide=True
+    r.pose.bones[style].custom_shape_scale_xyz=(0,0,0)
     r['tw_mag_ui']=True
 
 
@@ -182,7 +187,8 @@ class TW_OT_upgrade(bpy.types.Operator):
             compact_mag(r)
         elif key=='HK416A5':
             import bmesh
-            plate=next(o for o in r.children if o.parent_type=='BONE' and o.parent_bone=='面板')
+            panel, style = asset_tr('面板'), asset_tr('弹匣款式')
+            plate=next(o for o in r.children if o.parent_type=='BONE' and o.parent_bone==panel)
             mesh=plate.data.copy()
             bm=bmesh.new()
             bm.from_mesh(mesh)
@@ -190,19 +196,19 @@ class TW_OT_upgrade(bpy.types.Operator):
             bm.to_mesh(mesh)
             bm.free()
             plate.data=mesh
-            r.data.bones['弹匣款式'].hide=True
-            r.pose.bones['弹匣款式'].custom_shape_scale_xyz=(0,0,0)
+            r.data.bones[style].hide=True
+            r.pose.bones[style].custom_shape_scale_xyz=(0,0,0)
             r['tw_mag_ui']=True
         else:
-            with bpy.data.libraries.load(str(HERE/'assets'/'bipod.blend'),link=False) as (src,dst):
-                dst.meshes=['两脚架连接座']
+            with bpy.data.libraries.load(str(HERE/'assets'/asset_lang()/'bipod.blend'),link=False) as (src,dst):
+                dst.meshes=[asset_tr('两脚架连接座')]
             mesh=dst.meshes[0]
-            o=bpy.data.objects.new('两脚架 · 连接座',mesh)
+            o=bpy.data.objects.new(asset_tr('两脚架 · 连接座'),mesh)
             r.users_collection[0].objects.link(o)
             o.parent=r
             o['tw_base']=True
-            o.vertex_groups.new(name='总控').add(list(range(len(mesh.vertices))),1,'REPLACE')
-            o.modifiers.new(tr('刚性绑定'),'ARMATURE').object=r
+            o.vertex_groups.new(name=asset_tr('总控')).add(list(range(len(mesh.vertices))),1,'REPLACE')
+            o.modifiers.new(asset_tr('刚性绑定'),'ARMATURE').object=r
         return {'FINISHED'}
 
 
@@ -289,9 +295,10 @@ class TW_PT_current(TWPanel, bpy.types.Panel):
             for i,name in enumerate((tr('标准'),tr('加长')) if k in ('AWM','Glock17') else (tr('标准'),tr('扩容 I'),tr('扩容 II'),tr('扩容 III'))):
                 grid.operator('tacz_workshop.mag',text=name,depress=mag_index(r)==i).index=i
             if k=='Timeless_50Z':
-                spare=next((b for b in r.pose.bones if b.name!='总控' and '弹匣款式' in b),None)
+                master, style = asset_tr('总控'), asset_tr('弹匣款式')
+                spare=next((b for b in r.pose.bones if b.name!=master and style in b),None)
                 if spare:
-                    ui.prop(spare,'["弹匣款式"]',text=tr("备用匣 (-1 跟随)"))
+                    ui.prop(spare,'["%s"]' % style,text=tr("备用匣 (-1 跟随)"))
         if legacy(r):
             ui.operator('tacz_workshop.upgrade',text=tr("补齐两脚架连接座") if k=='bipod' else tr("移除旧弹匣款式栏"))
         row = ui.row(align=True)
@@ -302,14 +309,15 @@ class TW_PT_current(TWPanel, bpy.types.Panel):
         if k in {'AWM','scout'}:
             ui.label(text=tr("前后镜盖可分别拖动插帧"), icon='KEY_HLT')
             for n in ('前镜盖','后镜盖'):
+                bone = asset_tr(n)
                 row = ui.row(align=True)
                 row.label(text=tr(n))
-                row.prop(r.pose.bones[n], 'location', index=0, text='')
+                row.prop(r.pose.bones[bone], 'location', index=0, text='')
                 op = row.operator('tacz_workshop.cap', text=tr('开'))
-                op.bone = n
+                op.bone = bone
                 op.close = False
                 op = row.operator('tacz_workshop.cap', text=tr('合'))
-                op.bone = n
+                op.bone = bone
                 op.close = True
 
 
@@ -323,7 +331,7 @@ class TW_OT_cap(bpy.types.Operator):
 
     def execute(self, ctx):
         r = active(ctx)
-        if not r or r['tw_id'] not in {'scout','AWM'} or self.bone not in {'前镜盖','后镜盖'}:
+        if not r or r['tw_id'] not in {'scout','AWM'} or self.bone not in {asset_tr('前镜盖'), asset_tr('后镜盖')}:
             return {'CANCELLED'}
         b = r.pose.bones[self.bone]
         b.location.x = b.constraints[0].max_x if self.close else 0
